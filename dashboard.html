@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Yuk Markazi - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+
+    <img src="images/logo.png" class="logo">
+    <h3>Yuk Markazi</h3>
+
+    <a href="#" onclick="showSection('dashboard')">🏠 Dashboard</a>
+    <a href="#" onclick="showSection('yuklar')">🚚 Yuklar</a>
+    <a href="#" onclick="showSection('mashinalar')">🚛 Yuk mashinalari</a>
+    <a href="#" onclick="showSection('tadbirkor')">👨‍💼 Tadbirkor</a>
+    <a href="#" onclick="showSection('haydovchi')">🚗 Haydovchi</a>
+    <a href="#" onclick="showSection('location')">📍 Joylashuv</a>
+    <a href="#" onclick="showSection('callcenter')">📞 Call markaz</a>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <h2>Boshqaruv paneli</h2>
+
+        <div class="profile" onclick="toggleProfileMenu()">
+            👤 <span id="userEmail">Foydalanuvchi</span>
+
+            <div id="profileMenu" class="profile-menu">
+                <a href="#" onclick="logout()">Chiqish</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= DASHBOARD ================= -->
+    <div id="dashboardSection" class="content">
+
+        <div class="card">
+            <h3>Yuklar</h3>
+            <p id="cargoCount">0 ta</p>
+        </div>
+
+        <div class="card">
+            <h3>Mashinalar</h3>
+            <p id="carCount">0 ta</p>
+        </div>
+
+        <div class="card">
+            <h3>Faol yuklar</h3>
+            <p id="activeCargoCount">0 ta</p>
+        </div>
+
+    </div>
+
+
+    <!-- ================= JOYLASHUV ================= -->
+    <div id="locationSection" class="content" style="display:none;">
+
+        <div class="location-wrapper">
+
+            <div class="location-card">
+                <h3>📍 Joylashuv tanlash</h3>
+
+                <label>Qayerdan</label>
+                <select id="fromRegion">
+                    <option>Toshkent</option>
+                    <option>Samarqand</option>
+                    <option>Andijon</option>
+                    <option>Farg‘ona</option>
+                    <option>Namangan</option>
+                    <option>Buxoro</option>
+                    <option>Navoiy</option>
+                    <option>Qashqadaryo</option>
+                    <option>Surxondaryo</option>
+                    <option>Xorazm</option>
+                    <option>Jizzax</option>
+                    <option>Sirdaryo</option>
+                </select>
+
+                <label>Qayerga</label>
+                <select id="toRegion">
+                    <option>Samarqand</option>
+                    <option>Toshkent</option>
+                    <option>Andijon</option>
+                    <option>Farg‘ona</option>
+                    <option>Namangan</option>
+                    <option>Buxoro</option>
+                    <option>Navoiy</option>
+                    <option>Qashqadaryo</option>
+                    <option>Surxondaryo</option>
+                    <option>Xorazm</option>
+                    <option>Jizzax</option>
+                    <option>Sirdaryo</option>
+                </select>
+
+                <button onclick="calculateRoute()">Hisoblash</button>
+            </div>
+
+            <div class="result-card">
+                <h3>🚚 Yo‘l ma'lumoti</h3>
+                <p><b>Masofa:</b> <span id="distance">-</span></p>
+                <p><b>Narx:</b> <span id="price">-</span></p>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ================= TADBIRKOR ================= -->
+    <div id="tadbirkorSection" class="content" style="display:none;">
+
+        <div class="location-card">
+            <h3>📦 Yuk joylash</h3>
+
+            <label>Yuk turi</label>
+            <select id="cargoType">
+                <option>Qurilish materiali</option>
+                <option>Oziq-ovqat</option>
+                <option>Meva-sabzavot</option>
+                <option>Maishiy texnika</option>
+                <option>Mebel</option>
+            </select>
+
+            <label>Yoki yuk nomi</label>
+            <input type="text" id="customCargo">
+
+            <label>Qayerdan</label>
+            <select id="cargoFrom">
+                <option>Toshkent</option>
+                <option>Samarqand</option>
+                <option>Andijon</option>
+                <option>Farg‘ona</option>
+            </select>
+
+            <label>Qayerga</label>
+            <select id="cargoTo">
+                <option>Samarqand</option>
+                <option>Toshkent</option>
+                <option>Andijon</option>
+                <option>Farg‘ona</option>
+            </select>
+
+            <label>Og'irligi</label>
+            <input type="number" id="cargoWeight">
+
+            <label>Narx</label>
+            <input type="number" id="cargoPrice">
+
+            <button onclick="saveCargo()">Yukni saqlash</button>
+        </div>
+
+    </div>
+
+
+    <!-- ================= HAYDOVCHI ================= -->
+    <div id="haydovchiSection" class="content" style="display:none;">
+
+        <div class="location-card">
+            <h3>🚛 Mashina qo‘shish</h3>
+
+            <label>Mashina rusumi</label>
+            <input type="text" id="carModel">
+
+            <label>Davlat raqami</label>
+            <input type="text" id="carNumber">
+
+            <label>Yuk hajmi (tonna)</label>
+            <input type="number" id="carCapacity">
+
+            <label>Hozirgi joylashuvi</label>
+            <select id="carLocation">
+                <option>Toshkent</option>
+                <option>Samarqand</option>
+                <option>Andijon</option>
+                <option>Farg‘ona</option>
+                <option>Namangan</option>
+                <option>Buxoro</option>
+                <option>Navoiy</option>
+                <option>Qashqadaryo</option>
+                <option>Surxondaryo</option>
+                <option>Xorazm</option>
+                <option>Jizzax</option>
+                <option>Sirdaryo</option>
+            </select>
+
+            <label>Narx</label>
+            <input type="number" id="carPrice">
+
+            <button onclick="saveCar()">Saqlash</button>
+        </div>
+
+    </div>
+
+
+    <!-- ================= YUKLAR ================= -->
+    <div id="yuklarSection" class="content" style="display:none;">
+        <h3>🚚 Yuk e'lonlari</h3>
+        <div id="cargoList" class="cargo-list"></div>
+    </div>
+
+
+    <!-- ================= MASHINALAR ================= -->
+    <div id="mashinalarSection" class="content" style="display:none;">
+        <h3>🚛 Yuk mashinalari</h3>
+        <div id="carList" class="cargo-list"></div>
+    </div>
+
+</div>
+<!-- ================= CALL CENTER ================= -->
+<div id="callcenterSection" class="content" style="display:none;">
+
+    <div class="call-wrapper">
+
+        <div class="call-card">
+            <div class="call-icon">📞</div>
+            <h3>Telefon orqali aloqa</h3>
+
+            <a href="tel:+998917020112" class="call-btn">
+                +998 91 702 01 12
+            </a>
+
+            <a href="tel:+998942349988" class="call-btn">
+                +998 94 234 99 88
+            </a>
+        </div>
+
+
+        <div class="call-card">
+            <div class="call-icon">📸</div>
+            <h3>Instagram</h3>
+
+            <p>Instagram orqali bog'lanish</p>
+
+            <a href="https://instagram.com/muhammad_melisov"
+               target="_blank"
+               class="social-btn instagram">
+               @muhammad_melisov
+            </a>
+        </div>
+
+
+        <div class="call-card">
+            <div class="call-icon">✈️</div>
+            <h3>Telegram</h3>
+
+            <p>Tezkor aloqa</p>
+
+            <a href="https://t.me/IKS1201"
+               target="_blank"
+               class="social-btn telegram">
+               @IKS1201
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= BATAFSIL MODAL ================= -->
+<div id="detailModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">✖</span>
+
+        <h3>📋 Batafsil ma'lumot</h3>
+
+        <div id="modalContent"></div>
+
+        <hr style="margin:15px 0;">
+
+        <p><b>📞 Call center:</b></p>
+        <p>+998 91 702 0112</p>
+        <p>+998 94 234 99 88</p>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
